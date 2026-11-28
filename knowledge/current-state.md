@@ -4,6 +4,11 @@
 - 主通道：DSH Web（3107）+ QQ 机器人（养鱼插件 + SnowLuma）；远程走网关 8080（Tailscale/局域网）。
 - 周报：五源主动订阅（arXiv/PubMed/RSS/GitHub/B站）→ DSH 合成 → 文件推送到 QQ。
 
+## 主机指挥台 · Codex 审查试点（2026-11-27）
+
+- DSH 可通过两个本地工具提交和查询单笔 Git 提交的只读审查。Codex CLI 后台执行，回执进入天枢控制面的 SQLite 数据库。
+- 本机 Windows 已验证 DSH headless 派单、后台领取、Codex 回复、DSH 在同一回合取回结论。Web profile 已验证能加载对应覆盖配置，运行中的 Web 实例与手机端待现场验收。使用方法见 [Codex 审查](../docs/codex-review.md)。
+
 ## 核心栈（2026-11-18 升级）
 
 - DSH **0.2.2-rc.4**（npm 安装）：`butler/data/dsh-0.2.2-rc.4/`，DSH_HOME=`.../home`，web profile。

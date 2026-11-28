@@ -93,16 +93,9 @@ git clone https://github.com/aiohsdloia/dsh-orb-2.git C:\steward\dsh-orb-2
 
 ---
 
-## 5. 下载运行时包（约 636 MB，视网速 2-20 分钟）
+## 5. 放置运行时包
 
-```powershell
-gh release download v0.1.0 --dir C:\steward --repo aiohsdloia/dsh-orb-2
-```
-
-完成后 `C:\steward` 下应有 `steward-runtime.zip`。
-
-> 备选：如果这条命令报网络错误，也可以直接用浏览器打开
-> `https://github.com/aiohsdloia/dsh-orb-2/releases` 下载 `steward-runtime.zip`，放到 `C:\steward`。
+把打包好的 `steward-runtime.zip`（约 636 MB，在开发机的 `projects\dsh-orb-2\` 目录下）通过 **U 盘或网盘**拷贝到主机，放到 `C:\steward\` 下（完整路径 `C:\steward\steward-runtime.zip`）。
 
 ---
 

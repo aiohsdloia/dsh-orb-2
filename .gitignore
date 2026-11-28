@@ -35,3 +35,7 @@ butler/vendor/
 
 # Scratch dir for ad-hoc probes
 butler/tmp-cua/
+
+# Runtime release bundles (published via GitHub Releases, not git)
+/steward-runtime.zip
+*.zip

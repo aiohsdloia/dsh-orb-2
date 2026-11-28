@@ -11,8 +11,20 @@ $ErrorActionPreference = 'Continue'
 $env:HOME = $env:USERPROFILE
 $log = New-Object System.Collections.ArrayList
 
-function Log-Ok([string]$m) { $log.Add("[ok] " + $m) | Out-Null }
-function Log-Fail([string]$m, [string]$e) { $log.Add("[fail] " + $m + ": " + $e) | Out-Null }
+# 网络环境修复：schannel 吊销检查会在此网络卡死 git；有本地代理则走代理
+git config --global http.schannelCheckRevoke false 2>$null | Out-Null
+$proxyUp = $false
+try { Get-NetTCPConnection -LocalPort 7890 -State Listen -ErrorAction Stop | Out-Null; $proxyUp = $true } catch {}
+if ($proxyUp) {
+    git config --global http.proxy http://127.0.0.1:7890 2>$null | Out-Null
+    Write-Host "[net] 检测到本地代理 7890，git 已配置"
+} else {
+    git config --global --unset http.proxy 2>$null | Out-Null
+    Write-Host "[net] 未检测到本地代理，git 走直连"
+}
+
+function Log-Ok([string]$m) { $log.Add("[ok] " + $m) | Out-Null; Write-Host ("[ok] " + $m) }
+function Log-Fail([string]$m, [string]$e) { $log.Add("[fail] " + $m + ": " + $e) | Out-Null; Write-Host ("[fail] " + $m + ": " + $e) }
 
 Write-Host "=== Steward 主机部署 $((Get-Date).ToString('s')) ==="
 
@@ -39,6 +51,7 @@ if (-not $SkipApps) {
 }
 
 # 2. 管家仓库
+Write-Host '[..] 管家仓库（git clone/pull，网络慢时可能需 1-2 分钟）'
 try {
     if (-not (Test-Path $StewardRoot)) { New-Item -ItemType Directory -Path $StewardRoot -Force | Out-Null }
     $repo = Join-Path $StewardRoot 'dsh-orb-2'
@@ -49,6 +62,12 @@ try {
     }
     if (Test-Path (Join-Path $repo 'AGENTS.md')) { Log-Ok '管家仓库' } else { Log-Fail '管家仓库' '获取失败（网络或 gh 未登录）' }
 } catch { Log-Fail '管家仓库' $_.Exception.Message }
+if (-not (Test-Path (Join-Path $repo 'AGENTS.md'))) {
+    Write-Host '管家仓库获取失败。手动重试：'
+    Write-Host '  git config --global http.schannelCheckRevoke false'
+    Write-Host '  git clone https://github.com/aiohsdloia/dsh-orb-2.git C:\steward\dsh-orb-2'
+    Write-Host '成功后重跑本脚本。'
+}
 
 # 3. 运行时解包
 if ($RuntimeZip -and (Test-Path $RuntimeZip)) {

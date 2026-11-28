@@ -1,0 +1,3 @@
+- insert:
+    - id: tianshu-codex-review
+      name: ./dsh-review-plugin.mjs

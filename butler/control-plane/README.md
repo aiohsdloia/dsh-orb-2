@@ -73,6 +73,8 @@ Covers happy path, idempotency, budget stop, approval gate, and checkpoint resum
 - wall-clock minutes;
 - session mapping for follow-up turns.
 
+The Windows Codex review pilot uses this database for its own request and reply records. See the [Tianshu Codex review guide](../../docs/codex-review.md).
+
 ## Limits
 
 - `node:sqlite` is experimental in Node 24; pin the Node version.

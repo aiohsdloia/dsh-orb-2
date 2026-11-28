@@ -8,7 +8,9 @@ param(
 
     # Optional reverse-proxy support: advertise this URL and trust these authorities.
     [string]$PublicUrl = '',
-    [string[]]$TrustedHost = @()
+    [string[]]$TrustedHost = @(),
+
+    [switch]$EnableCodexReview
 )
 
 $ErrorActionPreference = 'Stop'
@@ -48,7 +50,11 @@ try {
     $env:DEEPSEEK_API_KEY = $key
     $env:DSH_HOME = $dshHome
     $env:DSH_TELEMETRY_DISABLED = '1'
-    $nodeArgs = @($cli, '--profile', 'web', '--host', $HostAddress, '--port', "$Port", '--no-open')
+    $nodeArgs = @($cli, '--profile', 'web')
+    if ($EnableCodexReview -or $env:STEWARD_ENABLE_CODEX_REVIEW -eq '1') {
+        $nodeArgs += @('--patch', (Join-Path $root 'butler/pm/codex-review.patch.yml'))
+    }
+    $nodeArgs += @('--host', $HostAddress, '--port', "$Port", '--no-open')
     if ($PublicUrl) { $nodeArgs += @('--public-url', $PublicUrl) }
     foreach ($th in $TrustedHost) { $nodeArgs += @('--trusted-host', $th) }
     & node @nodeArgs
