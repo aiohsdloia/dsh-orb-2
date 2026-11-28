@@ -37,6 +37,12 @@
 - 目标机：常开 Windows 轻薄本（CPU-only、保持登录不锁屏）；开发机当前已按部署形态运行（hub+网关+SnowLuma+周报）。
 - 待验证：Tailscale 远程、锁屏时 Computer Use、目标机冷启动全链路。
 
+## 传话工作（Codex 接手，2026-11-27）
+
+- 目标：天枢接替用户手动搬运「OpenLab 升级」的工作包（Codex 项目经理 ↔ ZCode 编码员），保留双方原会话。
+- 现状：验收链第 1 步完成（Codex 原会话 01a1c439 已定位）；临时只读审查链路已通（dsh-review-plugin + codex-review + review-store，npm test 全绿）。验收 2-5 等 ZCode 额度（11-30 重置）。
+- 入口：交接文档 TIANSHU-AGENT-HANDOFF.md；向原会话投递需用户授权。
+
 ## Next
 
 1. 0.2.2 下 Computer Use 端到端实测（Web 会话调用 Cua Driver 工具）。
